@@ -1,0 +1,24 @@
+{% extends 'myproj/base.html' %}
+
+{% block content %}
+<div class="header-actions">
+    <a href="{% url 'home' %}" class="btn btn-secondary">← Назад</a>
+    <h1>Заметки</h1>
+    <a href="{% url 'note_create' %}" class="btn btn-primary">Новая заметка</a>
+</div>
+
+{% if notes %}
+    <div class="notes-grid">
+        {% for note in notes %}
+        <div class="note-card">
+            <div class="note-title">{{ note.title }}</div>
+            <div class="note-content">{{ note.content|truncatechars:100 }}</div>
+            <div class="note-date">{{ note.created_at|date:"d.m.Y H:i" }}</div>
+            <a href="{% url 'note_delete' note.id %}" class="btn btn-danger btn-sm">Удалить</a>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="card empty">Нет заметок. Создайте первую!</div>
+{% endif %}
+{% endblock %}

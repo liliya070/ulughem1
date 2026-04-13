@@ -1,0 +1,35 @@
+{% extends 'myproj/base.html' %}
+
+{% block content %}
+<div class="header-actions">
+    <a href="{% url 'home' %}" class="btn btn-secondary">← Назад</a>
+    <h1>Активные задачи</h1>
+    <a href="{% url 'task_create' %}" class="btn btn-primary">Новая задача</a>
+</div>
+
+{% if tasks %}
+    <div class="card">
+        <table class="task-table">
+            <thead>
+                <tr><th>Название</th><th>Срок выполнения</th><th>Статус</th><th></th></tr>
+            </thead>
+            <tbody>
+                {% for task in tasks %}
+                <tr>
+                    <td>{{ task.title }}</td>
+                    <td>{{ task.deadline|date:"d.m.Y H:i" }}</td>
+                    <td>
+                        {% if task.status == 'pending' %}<span class="status-pending">Ожидает</span>
+                        {% elif task.status == 'completed' %}<span class="status-completed">Выполнено</span>
+                        {% else %}<span class="status-overdue">Просрочено</span>{% endif %}
+                    </td>
+                    <td>{% if task.status == 'pending' %}<a href="{% url 'task_complete' task.id %}" class="btn btn-success btn-sm">Выполнить</a>{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="card empty">Нет активных задач. Создайте новую!</div>
+{% endif %}
+{% endblock %}

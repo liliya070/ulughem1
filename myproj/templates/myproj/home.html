@@ -1,0 +1,43 @@
+{% extends 'myproj/base.html' %}
+
+{% block content %}
+<h1>Добро пожаловать, {{ user.name }}!</h1>
+
+<div class="two-columns">
+    <div class="card">
+        <div class="header-actions">
+            <h3>Активные задачи</h3>
+            <a href="{% url 'task_create' %}" class="btn btn-primary btn-sm">Создать</a>
+        </div>
+        {% if active_tasks %}
+            {% for task in active_tasks %}
+                <div style="margin-bottom:10px">
+                    <strong>{{ task.title }}</strong>
+                    <small style="color:#999">до {{ task.deadline|date:"d.m.Y H:i" }}</small>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty">Нет активных задач</div>
+        {% endif %}
+        <a href="{% url 'task_list' %}">Все задачи</a>
+    </div>
+    
+    <div class="card">
+        <div class="header-actions">
+            <h3>Последние заметки</h3>
+            <a href="{% url 'note_create' %}" class="btn btn-primary btn-sm">Создать</a>
+        </div>
+        {% if recent_notes %}
+            {% for note in recent_notes %}
+                <div style="margin-bottom:10px">
+                    <strong>{{ note.title }}</strong>
+                    <small style="color:#999">{{ note.created_at|date:"d.m.Y H:i" }}</small>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty">Нет заметок</div>
+        {% endif %}
+        <a href="{% url 'note_list' %}">Все заметки</a>
+    </div>
+</div>
+{% endblock %}

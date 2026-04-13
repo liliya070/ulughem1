@@ -1,0 +1,17 @@
+{% extends 'myproj/base.html' %}
+
+{% block content %}
+<div class="header-actions">
+    <a href="{% url 'note_list' %}" class="btn btn-secondary">← Назад</a>
+    <h2>Подтверждение удаления</h2>
+</div>
+
+<div class="card" style="text-align:center">
+    <p>Вы уверены, что хотите удалить заметку <strong>"{{ note.title }}"</strong>?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Да, удалить</button>
+        <a href="{% url 'note_list' %}" class="btn btn-secondary">Отмена</a>
+    </form>
+</div>
+{% endblock %}
